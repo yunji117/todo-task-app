@@ -7,25 +7,31 @@ import FilterTabs from "./components/FilterTabs";
 
 
 function App() {
-  const { fetchTasks, loading, error } = useTaskStore();
+  const fetchTasks = useTaskStore((state) => state.fetchTasks);
+  const loading = useTaskStore((state) => state.loading);
+  const error = useTaskStore((state) => state.error);
 
   useEffect(() => {
     fetchTasks();
-  }, []);
+  }, [fetchTasks]);
 
   if (loading) return <div className="p-4">로딩 중...</div>;
   if (error) return <div className="p-4">에러가 발생했습니다.</div>;
 
   return (
-  <div className="max-w-md mx-auto p-4">
-    <h1 className="text-xl font-bold mb-4">Todo App</h1>
+  <div className="min-h-screen flex items-center justify-center">
+    <div className="w-full max-w-md bg-white p-4 rounded-lg shadow">
+      <h1 className="text-xl font-bold mb-4 text-center">
+        Todo App
+      </h1>
 
-    {/* todo 추가 */}
-    <TaskInput />
-    <FilterTabs />
-    <TaskList />
+      <TaskInput />
+      <FilterTabs />
+      <TaskList />
+    </div>
   </div>
 );
+
 
 }
 
