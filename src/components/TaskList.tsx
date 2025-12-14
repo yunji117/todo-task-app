@@ -1,25 +1,13 @@
 import { useTaskStore } from "../store/taskStore";
+import TaskItem from "./TaskItem";
 
 const TaskList = () => {
-  const { tasks, filter } = useTaskStore();
-
-  const filteredTasks =
-    filter === "all"
-      ? tasks
-      : tasks.filter((task) => task.status === filter);
+  const tasks = useTaskStore((state) => state.tasks);
 
   return (
     <div className="space-y-2">
-      {filteredTasks.map((task) => (
-        <div
-          key={task.id}
-          className="border p-3 rounded-md flex justify-between"
-        >
-          <div>
-            <div className="font-medium">{task.title}</div>
-            <div className="text-sm text-gray-500">{task.status}</div>
-          </div>
-        </div>
+      {tasks.map((task) => (
+        <TaskItem key={task.id} task={task} />
       ))}
     </div>
   );
