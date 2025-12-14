@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { useTaskStore } from "./store/taskStore";
 import TaskList from "./components/TaskList";
+import TaskInput from "./components/TaskInput";
+
 
 function App() {
   const { fetchTasks, loading, error } = useTaskStore();
@@ -13,11 +15,16 @@ function App() {
   if (error) return <div className="p-4">에러가 발생했습니다.</div>;
 
   return (
-    <div className="max-w-md mx-auto p-4">
-      <h1 className="text-xl font-bold mb-4">Todo App</h1>
-      <TaskList />
-    </div>
-  );
+  <div className="max-w-md mx-auto p-4">
+    <h1 className="text-xl font-bold mb-4">Todo App</h1>
+
+    {/* todo 추가 */}
+    <TaskInput />
+
+    <TaskList />
+  </div>
+);
+
 }
 
 export default App;
