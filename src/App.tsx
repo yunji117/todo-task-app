@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { useTaskStore } from "./store/taskStore";
 import TaskList from "./components/TaskList";
 import TaskInput from "./components/TaskInput";
+import FilterTabs from "./components/FilterTabs";
+
 
 
 function App() {
@@ -20,7 +22,7 @@ function App() {
 
     {/* todo 추가 */}
     <TaskInput />
-
+    <FilterTabs />
     <TaskList />
   </div>
 );
