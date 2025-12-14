@@ -5,5 +5,7 @@ export default {
     extend: {},
   },
   plugins: [],
+  content: ["./index.html", "./src/**/*.{ts,tsx}"]
+
 }
 
